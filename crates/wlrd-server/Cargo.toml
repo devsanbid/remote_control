@@ -1,0 +1,49 @@
+[package]
+name = "wlrd-server"
+description = "wlrd remote display server (Wayland-native)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "wlrd-server"
+path = "src/main.rs"
+
+[features]
+default = []
+pipewire = ["dep:zbus", "dep:pipewire"]
+ffmpeg = []
+full = ["pipewire", "ffmpeg"]
+
+[dependencies]
+wlrd-protocol = { workspace = true }
+wlrd-common = { workspace = true }
+tokio = { workspace = true }
+crossbeam-channel = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true }
+thiserror = { workspace = true }
+bytes = { workspace = true }
+anyhow = { workspace = true }
+quinn = { workspace = true }
+openh264 = { workspace = true }
+enigo = { workspace = true }
+
+# Optional: D-Bus for xdg-desktop-portal (PipeWire capture, Linux only)
+zbus = { version = "5", optional = true }
+
+# Optional: PipeWire stream for screen capture (Linux only)
+pipewire = { workspace = true, optional = true }
+
+# Windows: DXGI Desktop Duplication capture
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Direct3D11",
+    "Win32_Graphics_Direct3D",
+    "Win32_System_Threading",
+] }

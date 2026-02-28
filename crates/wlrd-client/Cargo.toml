@@ -1,0 +1,31 @@
+[package]
+name = "wlrd-client"
+description = "wlrd remote display client (cross-platform)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "wlrd-client"
+path = "src/main.rs"
+
+[dependencies]
+wlrd-protocol = { workspace = true }
+wlrd-common = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+clap = { workspace = true }
+thiserror = { workspace = true }
+bytes = { workspace = true }
+winit = { workspace = true }
+anyhow = { workspace = true }
+quinn = { workspace = true }
+
+# GPU rendering
+wgpu = { workspace = true }
+
+# Software H.264 decode (pure Rust, always available)
+openh264 = { workspace = true }
